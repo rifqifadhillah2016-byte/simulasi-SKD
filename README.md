@@ -1,6 +1,13 @@
-# Simulasi CAT SKD CPNS 2026
+# Simulasi CAT SKD CPNS 2026 — versi 2
 
-Website simulasi SKD statis (1 file `index.html`): 110 soal (TWK 30, TIU 35, TKP 45), timer 100 menit, skor otomatis ala BKN, dan pembahasan.
+Website simulasi SKD statis (1 file `index.html`): 110 soal (TWK 30, TIU 35, TKP 45), timer 100 menit, skor otomatis sesuai ketentuan KemenPANRB, dan pembahasan.
+
+## Yang berubah di versi 2
+- **TWK dirombak ke model penalaran.** 11 butir hafalan murni dibuang. Kini berisi 12 butir berbasis 4 teks stimulus panjang (3 soal per teks), 10 butir penalaran kontekstual, 4 butir analisis implisit, dan 4 butir bahasa negara.
+- **Panel teks stimulus** tetap menempel saat berpindah antarsoal dalam satu paket, dan dapat disembunyikan.
+- **TIU**: butir perbandingan kuantitatif naik dari 4 menjadi 7 varian, termasuk geometri-sudut, pengurangan bentuk akar, syarat domain akar negatif, dan notasi persen pecahan campuran.
+- **TKP**: 6 butir diganti vignette berlapis berisi dua kepentingan yang sama-sama sah.
+- **Halaman hasil**: tambahan peta zona kompetitif (ambang batas / 420 / 480) beserta simulasi toleransi salah, filter pembahasan per model soal, dan catatan jebakan umum di tiap butir.
 
 ## Isi folder
 | File | Fungsi |
@@ -8,6 +15,13 @@ Website simulasi SKD statis (1 file `index.html`): 110 soal (TWK 30, TIU 35, TKP
 | `index.html` | Aplikasi ujian (soal & kunci tersimpan ter-encode di dalamnya) |
 | `_headers` | Header keamanan untuk Cloudflare Pages / Netlify (CSP, anti-iframe, HSTS, dll.) |
 | `robots.txt` | Minta mesin pencari tidak mengindeks situs |
+
+## Memperbarui situs yang sudah live
+1. Buka repo di GitHub, klik file `index.html`, lalu klik ikon tempat sampah untuk menghapusnya dan commit.
+2. Klik **Add file → Upload files**, unggah `index.html` dan `_headers` yang baru, lalu commit.
+3. Tunggu 1–3 menit. Situs otomatis diperbarui tanpa perlu mengubah pengaturan Pages.
+
+Jangan mengunggah `index.html` versi lama bersama `_headers` versi baru atau sebaliknya: hash CSP di keduanya harus berasal dari build yang sama.
 
 ## Opsi A — GitHub Pages (paling cepat, gratis)
 1. Buat akun di github.com → **New repository** → nama misal `simulasi-skd` → pilih **Public** → Create.
